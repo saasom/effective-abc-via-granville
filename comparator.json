@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ABCChallenge",
+  "solution_module": "ABCSolution",
+  "theorem_names": ["EffectiveABCViaGranville.effective_abc"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

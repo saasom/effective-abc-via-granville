@@ -1,0 +1,112 @@
+version: "v0.4"
+result_origin: source-based
+
+project:
+  name: "Effective abc via Granville’s inequality for binary forms"
+  description: >-
+    For every real δ > 0 and all positive coprime integers a and b with a + b = c,
+    we prove c ≤ exp((1 + δ) · 3(1 + log 2) · R(m)) · rad(abc)^(1 + δ).
+    The radical counts each prime once, log is natural, m = ⌈(1 + δ)/δ⌉ and
+    R(m) is the explicit degree-three height multiplier abcCutoff in ABCChallenge.lean.
+    We apply the additive Granville inequality to XY(X − Y) at (c,a), so the
+    entire value abc enters a single radical. This gives the classical exponent
+    for every positive increment with a larger multiplier than OpenAI’s earlier
+    specialized Lean proof. We make no claim about the optimal multiplier.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorem A and the subsection on digit coordinates"
+    note: >-
+      [W] gives an explicit threshold for abc and treats the least multiplier
+      for rational increments. We change the bound and derive the inequality
+      from a uniform binary-form estimate. Its proof uses OpenAI’s Witt-vector
+      machinery through the Lake dependency. The specialization needs no
+      separate factorization of a, b and c at the primes of their product.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026, Theorem 3.1 (Obstruction for one target)"
+    note: >-
+      [V] supplies the one-target obstruction. The imported Granville proof
+      adapts the probe construction to the whole value of a binary form and
+      uses OpenAI’s proved Lean version of ProbeObstruction with its own
+      quantitative hypotheses. This dependency is transitive.
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices 1998, issue 19, pp. 991–1009"
+    note: "Classical background on radicals of values of binary forms."
+  - title: "Nouvelles approches du « théorème » de Fermat"
+    authors: ["Joseph Oesterlé"]
+    type: paper
+    relationship: background
+    id: "https://www.numdam.org/item/SB_1987-1988__30__165_0/"
+    location: "Séminaire Bourbaki, exposé 694, Astérisque 161–162 (1988), §I.3, Conjecture 3"
+    note: "Oesterlé records the classical abc conjecture and its origin in discussions with David Masser."
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth"
+    revision: "c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: >-
+      Commit c9639a711c8d4546fa6b61c793086f47a74edbe7 is a direct Lake dependency.
+      ABCSolution imports EffectiveGranville.Charts and EffectiveGranville.Main.
+      The 16-line specialization (including its docstring) uses Descent.granville_additive Descent.strong, the
+      proof of effective_granville_additive, on XY(X − Y) at (c,a). The final
+      step converts the resulting logarithmic inequality to exponent 1 + δ.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EffectiveABC.lean"
+    relationship: other
+    note: >-
+      OpenAI proved effective abc in Lean first. This link gives their
+      comparison statements. Their proof in OAI.NumberTheory.ABC.Effective.Main
+      uses a smaller specialized four-level tower and also treats optimal
+      multipliers. We share upstream proof machinery through GranvilleRidout
+      and derive the inequality directly for the whole cubic value without
+      invoking OpenAI’s final abc theorem.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D75", "11J25", "11N32"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad’s direction, Gemini Neon and GPT-6.3 Astra contributed
+    to the mathematical reduction, Lean formalization, documentation and
+    local verification using ChatGPT and OpenAI Codex.
+
+status:
+  scope: >-
+    ABCSolution proves the one inequality in ABCChallenge. The cutoff is an
+    explicit noncomputable real expression in Lean. There is no algorithm
+    here for the least multiplier. Counts below concern the solution. The
+    separate challenge contains one intentional comparison placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EffectiveABCViaGranville.effective_abc"
+      file: "ABCSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of the statement, reduction, references and formal dependencies.
+    No peer review or comprehensive priority search is claimed.
